@@ -1,0 +1,19 @@
+/* style.css — simple clean look */
+body { font-family: Arial, sans-serif; margin:0; color:#111 }
+.container { max-width:980px; margin:20px auto; padding:0 16px; }
+.site-header { background:#0d47a1; color:#fff; padding:14px 0; }
+.brand { margin:0; font-size:22px; padding-left:4px; }
+.hero { background:#f3f7ff; padding:20px; border-radius:6px; margin-bottom:18px; }
+.search-form { display:flex; gap:10px; align-items:end; flex-wrap:wrap; }
+.search-form label { display:flex; flex-direction:column; font-size:14px; }
+.search-form input { padding:8px; border:1px solid #ccc; border-radius:4px; min-width:160px; }
+button { background:#0d47a1; color:#fff; border:none; padding:10px 14px; border-radius:6px; cursor:pointer; }
+.bus-list { list-style:none; padding:0; }
+.bus-item { padding:12px; border:1px solid #e0e0e0; margin-bottom:8px; border-radius:6px; display:flex; justify-content:space-between; align-items:center; }
+.btn { background:#1976d2; color:#fff; padding:8px 10px; border-radius:4px; text-decoration:none; }
+.seat-grid { display:grid; grid-template-columns: repeat(8, 1fr); gap:8px; margin-top:12px; }
+.seat { padding:10px; border:1px solid #bdbdbd; border-radius:4px; text-align:center; cursor:pointer; background:#e8f0ff; }
+.seat.booked { background:#ffcccb; pointer-events:none; }
+.legend { margin-top:12px; display:flex; gap:8px; align-items:center; }
+.legend .seat { display:inline-block; padding:6px 8px; }
+.site-footer { text-align:center; padding:10px 0; color:#666; margin-top:20px; }

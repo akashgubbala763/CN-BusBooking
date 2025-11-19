@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Booking Confirmation</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    max-width: 500px;
+    width: 90%;
+}
+
+h1 {
+    color: #4CAF50;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+li {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+.bill {
+    background: #f5f5f5;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+p {
+    margin: 5px 0;
+}
+
+a {
+    display: inline-block;
+    margin-top: 20px;
+    background-color: #6C63FF;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Booking Successful!</h1>
+
+    <h2>User Details</h2>
+    <p><strong>Name:</strong> {{ user }}</p>
+    <p><strong>Phone:</strong> {{ phone }}</p>
+    <p><strong>Email:</strong> {{ email }}</p>
+
+    <h2>Bus Details</h2>
+    <p><strong>Bus ID:</strong> {{ bus.id }}</p>
+    <p><strong>Route:</strong> {{ bus.from_city }} → {{ bus.to_city }}</p>
+    <p><strong>Date:</strong> {{ bus.date }}</p>
+
+    <h2>Booked Seats</h2>
+    <ul>
+        {% for seat in seats %}
+        <li>Seat {{ seat }}</li>
+        {% endfor %}
+    </ul>
+
+    <div class="bill">
+        <h2>Bill</h2>
+        <p><strong>Number of Seats:</strong> {{ seats|length }}</p>
+        <p><strong>Price per Seat:</strong> ₹500</p>
+        <p><strong>Total Amount:</strong> ₹{{ seats|length * 500 }}</p>
+    </div>
+
+    <a href="/">Back to Home</a>
+</div>
+</body>
+</html>

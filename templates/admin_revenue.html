@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Revenue</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Roboto',sans-serif;background:#f0f4f8;margin:0;padding:18px}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{padding:8px;border:1px solid #e6edf3;text-align:left}
+  a.back{display:inline-block;margin-top:12px}
+</style>
+</head>
+<body>
+  <h2>Revenue</h2>
+  <p>Price per seat: ₹{{ price }}</p>
+  <table>
+    <tr><th>Bus</th><th>Booked</th><th>Amount</th></tr>
+    {% for p in per_bus %}
+    <tr>
+      <td>{{ p.bus.from_city }} → {{ p.bus.to_city }} ({{ p.bus.date }})</td>
+      <td>{{ p.booked }}</td>
+      <td>₹{{ p.amount }}</td>
+    </tr>
+    {% endfor %}
+    <tr><td><strong>Total</strong></td><td></td><td><strong>₹{{ total }}</strong></td></tr>
+  </table>
+  <a class="back" href="{{ url_for('admin_dashboard') }}">← Back</a>
+</body>
+</html>

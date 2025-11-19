@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seat Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+        .bus-info {
+            margin-bottom: 20px;
+        }
+        .seats {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 400px;
+        }
+        .seat {
+            width: 50px;
+            height: 50px;
+            margin: 5px;
+            text-align: center;
+            line-height: 50px;
+            border-radius: 5px;
+            cursor: pointer;
+            user-select: none;
+            font-weight: bold;
+        }
+        .available {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .booked {
+            background-color: #f44336;
+            color: white;
+            cursor: not-allowed;
+        }
+        .selected {
+            background-color: #2196F3;
+        }
+        form {
+            margin-top: 20px;
+        }
+        input, button {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 16px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bus-info">
+        <h2>Bus: {{ bus.from_city }} → {{ bus.to_city }} ({{ bus.date }})</h2>
+    </div>
+
+    <form method="POST">
+        <div class="seats">
+            {% for seat in seats %}
+                {% if seat.status == 'available' %}
+                    <div class="seat available" onclick="toggleSeat(this)">
+                        <input type="checkbox" name="seat" value="{{ seat.num }}" style="display:none;">
+                        {{ seat.num }}
+                    </div>
+                {% else %}
+                    <div class="seat booked">{{ seat.num }}</div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <input type="text" name="user_name" placeholder="Your Name" required>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <button type="submit">Book Seats</button>
+    </form>
+
+    <script>
+        function toggleSeat(el) {
+            const checkbox = el.querySelector('input[type="checkbox"]');
+            if (!checkbox) return;
+            checkbox.checked = !checkbox.checked;
+            el.classList.toggle('selected');
+        }
+    </script>
+</body>
+</html>

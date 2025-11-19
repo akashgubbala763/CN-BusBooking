@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Ticket Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to right, #74ebd5, #acb6e5);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* -------- NAVBAR ---------- */
+        header {
+            width: 100%;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+        }
+        .admin-btn {
+            padding: 8px 15px;
+            background: #6C63FF;
+            color: #fff;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .admin-btn:hover {
+            background: #574fd6;
+        }
+
+        /* -------- MAIN CONTAINER ---------- */
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            margin: auto;
+            width: 350px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            width: 90%;
+        }
+        button {
+            background-color: #6C63FF;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #574fd6;
+        }
+        h1 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="brand">Bus Ticket Booking</div>
+        <a href="/admin" class="admin-btn">Admin</a>
+    </header>
+
+    <!-- MAIN SEARCH BOX -->
+    <div class="container">
+        <h1>Search Buses</h1>
+
+    <form action="/search" method="post">
+        <input list="city-list" type="text" name="source" placeholder="From City" required>
+        <input list="city-list" type="text" name="destination" placeholder="To City" required>
+        <input type="date" name="date" required>
+        <br>
+        <button type="submit">Search Buses</button>
+    </form>
+
+    <datalist id="city-list">
+        <option value="Andhra Pradesh">
+        <option value="Hyderabad">
+        <option value="Bangalore">
+        <option value="Chennai">
+        <option value="Mumbai">
+        <option value="Delhi">
+        <option value="Pune">
+        <option value="Kolkata">
+        <option value="Ahmedabad">
+        <option value="Jaipur">
+        <option value="Goa">
+        <option value="Vizag">
+    </datalist>
+
+    </div>
+
+</body>
+</html>

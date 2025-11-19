@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Occupancy</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Roboto',sans-serif;background:#f4f6fa;margin:0;padding:20px}
+  .card{background:#fff;padding:22px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.06);max-width:720px;margin:0 auto}
+  p{margin:6px 0}
+  a.back{display:inline-block;margin-top:12px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Occupancy for Bus {{ bus.id }}</h2>
+    <p><strong>Route:</strong> {{ bus.from_city }} → {{ bus.to_city }} on {{ bus.date }}</p>
+    <p><strong>Booked seats:</strong> {{ booked|length }} / {{ bus.seats }} ({{ pct }}%)</p>
+    <p><strong>Booked seat numbers:</strong> {{ booked|join(', ') }}</p>
+    <a class="back" href="{{ url_for('admin_dashboard') }}">← Back</a>
+  </div>
+</body>
+</html>

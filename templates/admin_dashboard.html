@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --accent1: #6C63FF;
+    --accent2: #A78BFA;
+    --bg: #eef2f7;
+    --card-bg: #fff;
+    --muted: #7a7f86;
+  }
+
+  html,body{height:100%;margin:0;font-family:'Roboto',sans-serif;background:var(--bg)}
+
+  header{
+    background: linear-gradient(90deg,var(--accent1),var(--accent2));
+    color:#fff;
+    padding:18px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  header .title { font-size:20px; font-weight:700; letter-spacing:0.2px }
+  header .header-actions { display:flex; gap:10px; align-items:center }
+
+  .wrap{padding:22px; max-width:1200px; margin:20px auto;}
+
+  /* Top Overview Cards */
+  .cards { display:flex; gap:18px; margin-top:6px; flex-wrap:wrap; }
+  .card {
+    background:var(--card-bg);
+    padding:18px;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.05);
+    flex:1;
+    min-width:200px;
+    text-align:center;
+  }
+  .card h3 { margin:8px 0 6px; color:#444; font-size:15px; font-weight:700 }
+  .value { font-size:28px; font-weight:800; color:var(--accent1); margin-top:6px }
+
+  .controls { margin-top:16px; display:flex; gap:10px; align-items:center; justify-content:flex-end; flex-wrap:wrap; }
+  .controls label{font-weight:600;color:var(--muted);margin-right:6px}
+  input[type="date"]{padding:8px;border-radius:8px;border:1px solid #e6e9f2}
+  .small-btn{padding:8px 12px;border-radius:8px;background:var(--accent1);color:#fff;border:none;cursor:pointer}
+
+  /* Table */
+  .table-wrap { margin-top:26px; overflow-x:auto; }
+  table {
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card-bg);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,0.05);
+    min-width:760px;
+  }
+  th, td {
+    padding:12px 14px;
+    border-bottom:1px solid #eef2f7;
+    text-align:center;
+    font-size:14px;
+  }
+  th {
+    background:#f8f6ff;
+    color: #4b3fbf;
+    font-weight:700;
+    text-transform:none;
+  }
+
+  .badge { padding:6px 12px; border-radius:20px; color:#fff; font-weight:700; font-size:13px; display:inline-block }
+  .low { background:#34c759 }  /* green */
+  .mid { background:#ffcc00; color:#222 } /* yellow */
+  .high{ background:#ff3b30 }
+
+  .delete-btn {
+    padding:8px 10px;
+    background:#ff3b30;
+    color:#fff;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    font-weight:700;
+  }
+  .detail-btn {
+    padding:8px 10px;
+    background: #6C63FF;
+    color:#fff;
+    border-radius:8px;
+    text-decoration:none;
+    display:inline-block;
+    margin-right:8px;
+    font-weight:700;
+  }
+
+  /* Chart area */
+  .chart-card {
+    margin-top: 20px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  }
+
+  @media (max-width:880px){
+    .cards{flex-direction:column}
+    header{padding:14px}
+    .wrap{padding:14px}
+    th,td{padding:10px}
+  }
+</style>
+</head>
+
+<body>
+<header>
+  <div class="title">Admin Dashboard</div>
+  <div class="header-actions">
+    <a href="{{ url_for('admin_add_bus') }}" style="padding:10px 12px;background:#fff;color:var(--accent1);border-radius:8px;text-decoration:none;font-weight:700">Add Bus</a>
+    <a href="{{ url_for('admin_bookings') }}" style="padding:10px 12px;background:#fff;color:var(--accent1);border-radius:8px;text-decoration:none;font-weight:700">View Bookings</a>
+    <a href="{{ url_for('admin_logout') }}" style="padding:10px 12px;background:#ff6b6b;color:#fff;border-radius:8px;text-decoration:none;font-weight:700">Logout</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- Overview Cards -->
+  <div class="cards">
+    <div class="card">
+      <h3>Total Buses</h3>
+      <div class="value">{{ total_buses or 0 }}</div>
+    </div>
+
+    <div class="card">
+      <h3>Total Bookings</h3>
+      <div class="value">{{ total_bookings or 0 }}</div>
+    </div>
+
+    <div class="card">
+      <h3>Total Revenue</h3>
+      <div class="value">₹{{ total_revenue_display }}</div>
+    </div>
+  </div>
+
+  <!-- Date range filter controls -->
+  <div class="controls">
+    <form method="get" action="{{ url_for('admin_dashboard') }}" style="display:flex;gap:8px;align-items:center">
+      <label for="start_date">From</label>
+      <input type="date" id="start_date" name="start_date" value="{{ start_date or '' }}">
+      <label for="end_date">To</label>
+      <input type="date" id="end_date" name="end_date" value="{{ end_date or '' }}">
+      <button class="small-btn" type="submit">Apply</button>
+      <a href="{{ url_for('admin_dashboard') }}" style="display:inline-block;padding:8px 12px;border-radius:8px;background:#fff;border:1px solid #e6e9f2;color:#333;text-decoration:none;margin-left:6px">Reset</a>
+    </form>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart-card">
+    <canvas id="revenueChart" width="800" height="260"></canvas>
+  </div>
+
+  <!-- Occupancy Table -->
+  <div class="table-wrap">
+    <h2 style="margin:18px 0 8px 0">Occupancy & Revenue Per Bus</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bus ID</th>
+          <th>Route</th>
+          <th>Date</th>
+          <th>Booked</th>
+          <th>Occupancy</th>
+          <th>Revenue</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in per_bus %}
+        <tr>
+          <td>{{ item.bus.id }}</td>
+          <td style="text-align:left;padding-left:18px">{{ item.bus.from_city }} → {{ item.bus.to_city }}</td>
+          <td>{{ item.bus.date }}</td>
+          <td>{{ item.booked }}/{{ item.bus.seats }}</td>
+          <td>
+            {% if item.pct < 40 %}
+              <span class="badge low">{{ item.pct_display }}</span>
+            {% elif item.pct < 80 %}
+              <span class="badge mid">{{ item.pct_display }}</span>
+            {% else %}
+              <span class="badge high">{{ item.pct_display }}</span>
+            {% endif %}
+          </td>
+          <td>₹{{ item.revenue_display }}</td>
+          <td>
+            <a class="detail-btn" href="{{ url_for('admin_occupancy', bus_id=item.bus.id) }}">Details</a>
+
+            <form method="post" action="{{ url_for('admin_remove_bus', bus_id=item.bus.id) }}" style="display:inline;margin-left:8px;">
+              <button type="submit" class="delete-btn" onclick="return confirm('Delete this bus and all its bookings?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">No buses found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Data passed from Flask (use tojson; server should pass Python lists)
+  const labels       = {{ labels_json | safe }};
+  const revenueData  = {{ revenue_json | safe }};
+  const occupancyData= {{ occupancy_json | safe }};
+
+  const ctx = document.getElementById('revenueChart').getContext('2d');
+
+  const data = {
+    labels: labels,
+    datasets: [
+      {
+        type: 'bar',
+        label: 'Revenue (₹)',
+        data: revenueData,
+        backgroundColor: 'rgba(108,99,255,0.85)',
+        borderRadius: 6,
+        yAxisID: 'y',
+      },
+      {
+        type: 'line',
+        label: 'Occupancy (%)',
+        data: occupancyData,
+        borderColor: 'rgba(34,197,94,0.9)',
+        backgroundColor: 'rgba(34,197,94,0.15)',
+        tension: 0.3,
+        yAxisID: 'y1',
+        fill: true,
+        pointRadius: 4
+      }
+    ]
+  };
+
+  const config = {
+    data: data,
+    options: {
+      responsive: true,
+      interaction: { mode: 'index', intersect: false },
+      stacked: false,
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              if (context.dataset.type === 'bar') {
+                return 'Revenue: ₹' + context.parsed.y.toLocaleString();
+              } else {
+                return 'Occupancy: ' + context.parsed.y + '%';
+              }
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          type: 'linear',
+          display: true,
+          position: 'left',
+          ticks: { callback: function(value){ return '₹' + value.toLocaleString(); } }
+        },
+        y1: {
+          type: 'linear',
+          display: true,
+          position: 'right',
+          grid: { drawOnChartArea: false },
+          ticks: { callback: function(value){ return value + '%' } }
+        }
+      }
+    }
+  };
+
+  new Chart(ctx, config);
+</script>
+</body>
+</html>

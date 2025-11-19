@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All Bookings</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Roboto',sans-serif;background:#f0f4f8;margin:0;padding:18px}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{padding:8px;border:1px solid #e6edf3;text-align:left}
+  a.btn{padding:8px 12px;background:#6C63FF;color:#fff;border-radius:8px;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="top">
+    <h2>All Bookings</h2>
+    <div>
+      <a class="btn" href="{{ url_for('admin_bookings_export') }}">Export CSV</a>
+      <a class="btn" href="{{ url_for('admin_dashboard') }}">Back</a>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>ID</th><th>Bus</th><th>Seat</th><th>Name</th><th>Phone</th><th>Email</th><th>Time</th></tr>
+    {% for b in bookings %}
+    <tr>
+      <td>{{ b.id }}</td>
+      <td>{{ b.bus_id }}</td>
+      <td>{{ b.seat_number }}</td>
+      <td>{{ b.user_name }}</td>
+      <td>{{ b.phone }}</td>
+      <td>{{ b.email }}</td>
+      <td>{{ b.booking_time }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
